@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide Pédagogique — Rédaction Administrative</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bleu-etat: #1A3A5C;
+    --bleu-clair: #2563A8;
+    --or-accent: #C9973A;
+    --vert-reponse: #1D6A4A;
+    --rouge-alerte: #8B2B1C;
+    --gris-clair: #F5F4F0;
+    --gris-moyen: #E8E5DC;
+    --gris-texte: #3D3830;
+    --blanc: #FEFDF9;
+    --bordure: #C8C2B0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 400;
+    color: var(--gris-texte);
+    background: var(--blanc);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ---- HEADER ---- */
+  .site-header {
+    background: var(--bleu-etat);
+    color: white;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 60px;
+  }
+
+  .header-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.03em;
+    color: white;
+    text-decoration: none;
+    flex-shrink: 0;
+    border-right: 1px solid rgba(255,255,255,0.2);
+    padding-right: 1rem;
+  }
+
+  .header-nav {
+    display: flex;
+    gap: 0.2rem;
+    flex-wrap: wrap;
+    flex: 1;
+  }
+
+  .header-nav a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.3rem 0.65rem;
+    border-radius: 4px;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+
+  .header-nav a:hover {
+    background: rgba(255,255,255,0.12);
+    color: white;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    background: linear-gradient(135deg, var(--bleu-etat) 0%, #0D2440 60%, #081525 100%);
+    color: white;
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--or-accent);
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    max-width: 620px;
+    margin: 0 auto 2.5rem;
+    position: relative;
+  }
+
+  .hero-badges {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .badge {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.85);
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  /* ---- LAYOUT ---- */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ---- SECTIONS ---- */
+  .section {
+    padding: 4rem 0;
+    border-bottom: 1px solid var(--gris-moyen);
+  }
+
+  .section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--or-accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    color: var(--bleu-etat);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 3px solid var(--or-accent);
+    display: inline-block;
+  }
+
+  .section-intro {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #5A5248;
+    max-width: 820px;
+    margin-bottom: 2.5rem;
+  }
+
+  /* ---- GENERALITES : GRILLE DES TYPES ---- */
+  .doc-types-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .doc-type-card {
+    background: var(--gris-clair);
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    padding: 1.25rem;
+    border-top: 4px solid var(--bleu-clair);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .doc-type-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  }
+
+  .doc-type-card.vert { border-top-color: var(--vert-reponse); }
+  .doc-type-card.or   { border-top-color: var(--or-accent); }
+  .doc-type-card.rouge { border-top-color: var(--rouge-alerte); }
+
+  .doc-type-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--bleu-etat);
+    margin-bottom: 0.4rem;
+  }
+
+  .doc-type-quand {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--or-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+  }
+
+  .doc-type-desc {
+    font-size: 0.83rem;
+    color: #6B6357;
+    line-height: 1.5;
+  }
+
+  /* ---- EXERCICE BLOC ---- */
+  .exercice-bloc {
+    background: var(--gris-clair);
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+    padding: 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .exercice-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--gris-moyen);
+  }
+
+  .exercice-num {
+    background: var(--bleu-etat);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .exercice-title-wrap h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--bleu-etat);
+    font-weight: 700;
+  }
+
+  .exercice-context {
+    font-size: 0.88rem;
+    color: #7A6F64;
+    margin-top: 0.2rem;
+  }
+
+  .exercice-description {
+    background: white;
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid var(--bleu-clair);
+    color: #4A4440;
+  }
+
+  /* ---- DOCUMENT A REDIGER ---- */
+  .doc-a-rediger {
+    margin-bottom: 1.5rem;
+  }
+
+  .doc-header-bar {
+    background: var(--bleu-etat);
+    color: white;
+    padding: 0.7rem 1.1rem;
+    border-radius: 6px 6px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .doc-header-bar.vert-bg { background: var(--vert-reponse); }
+  .doc-header-bar.or-bg   { background: #8B6820; }
+
+  .doc-header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .doc-lettre-badge {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .doc-nom {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+  }
+
+  .doc-type-tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    font-style: italic;
+  }
+
+  .doc-body {
+    background: white;
+    border: 1px solid var(--bordure);
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    padding: 1.5rem;
+  }
+
+  /* ---- PARTIES DU DOCUMENT ---- */
+  .partie-doc {
+    margin-bottom: 1rem;
+  }
+
+  .partie-doc:last-child { margin-bottom: 0; }
+
+  .partie-titre {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .partie-num {
+    background: var(--or-accent);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .partie-nom {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--bleu-etat);
+  }
+
+  .partie-ref {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    background: #EEF2F8;
+    color: #2563A8;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    margin-left: auto;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .partie-detail {
+    margin-left: 1.6rem;
+    font-size: 0.82rem;
+    color: #6A5F55;
+    line-height: 1.55;
+  }
+
+  .partie-detail .hint {
+    background: var(--gris-clair);
+    border: 1px dashed var(--bordure);
+    border-radius: 4px;
+    padding: 0.4rem 0.7rem;
+    margin-top: 0.3rem;
+    font-style: italic;
+    color: #7A6F60;
+    font-size: 0.79rem;
+  }
+
+  .separateur {
+    height: 1px;
+    background: var(--gris-moyen);
+    margin: 0.75rem 0;
+  }
+
+  /* ---- ALERTE / ATTENTION ---- */
+  .alerte {
+    background: #FEF9EC;
+    border: 1px solid #E8CF80;
+    border-left: 4px solid var(--or-accent);
+    border-radius: 0 6px 6px 0;
+    padding: 0.8rem 1rem;
+    font-size: 0.82rem;
+    color: #6B5A20;
+    margin-top: 0.5rem;
+    margin-left: 1.6rem;
+    line-height: 1.5;
+  }
+
+  .alerte strong { color: #5A4A10; }
+
+  /* ---- EXEMPLE LIEN ---- */
+  .exemple-lien-wrap {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--gris-moyen);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .exemple-lien-label {
+    font-size: 0.82rem;
+    color: #7A6F64;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .exemple-lien {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: var(--bleu-etat);
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1.1rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: background 0.15s;
+  }
+
+  .exemple-lien:hover { background: var(--bleu-clair); }
+  .exemple-lien svg { width: 14px; height: 14px; }
+
+  /* ---- TABLE DES MATIERES ---- */
+  .toc {
+    background: white;
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+    padding: 1.75rem;
+    margin: 3rem 0 0;
+  }
+
+  .toc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--bleu-etat);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .toc-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.3rem;
+  }
+
+  .toc-list a {
+    color: var(--bleu-clair);
+    text-decoration: none;
+    font-size: 0.87rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.4rem;
+    border-radius: 4px;
+    transition: background 0.12s;
+  }
+
+  .toc-list a:hover { background: var(--gris-clair); }
+
+  .toc-list a::before {
+    content: '→';
+    font-size: 0.75rem;
+    color: var(--or-accent);
+    flex-shrink: 0;
+  }
+
+  /* ---- CALLOUT COURS ---- */
+  .callout-cours {
+    background: linear-gradient(135deg, #EEF4FC 0%, #E8F0F8 100%);
+    border: 1px solid #BDD1E8;
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem;
+    margin: 0.75rem 0 0.75rem 1.6rem;
+    font-size: 0.82rem;
+    color: #1A3A5C;
+    line-height: 1.55;
+  }
+
+  .callout-cours .page-ref {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    background: var(--bleu-etat);
+    color: white;
+    padding: 0.1rem 0.45rem;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 640px) {
+    .header-nav { display: none; }
+    .doc-header-bar { flex-direction: column; align-items: flex-start; }
+    .partie-ref { margin-left: 0; margin-top: 0.2rem; }
+    .partie-titre { flex-wrap: wrap; }
+    .exemple-lien-wrap { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ---- SCROLL TOP BTN ---- */
+  .back-top {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: var(--bleu-etat);
+    color: white;
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: background 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .back-top:hover { background: var(--bleu-clair); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--bleu-etat);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.78rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="header-logo" href="#">Rédaction Administrative</a>
+    <nav class="header-nav">
+      <a href="#generalites">Généralités</a>
+      <a href="#exercice1">Exercice 1</a>
+      <a href="#ex1a">Doc. 1a</a>
+      <a href="#ex1b">Doc. 1b</a>
+      <a href="#ex1c">Doc. 1c</a>
+      <a href="#exercice2">Exercice 2</a>
+      <a href="#ex2a">Doc. 2.1</a>
+      <a href="#ex2b">Doc. 2.2</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <!-- <p class="hero-eyebrow">CPFAE-AGC — Formation en Administration de Base</p> -->
+  <h1>Guide Pédagogique<br>de Rédaction Administrative</h1>
+  <p class="hero-subtitle">Ce guide vous aide à comprendre ce qu'il faut faire pour chaque document — sans vous donner les réponses. Lisez, réfléchissez, rédigez.</p>
+  <!-- <div class="hero-badges">
+    <span class="badge">Session 2026</span>
+    <span class="badge">Exercice 1 · 3 documents</span>
+    <span class="badge">Exercice 2 · 2 documents</span>
+    <span class="badge">Catégories A, B &amp; C</span>
+  </div> -->
+</div>
+
+<!-- TABLE DES MATIERES -->
+<div class="container">
+  <div class="toc">
+    <div class="toc-title">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h10M4 18h6"/></svg>
+      Navigation dans ce guide
+    </div>
+    <ul class="toc-list">
+      <li><a href="#generalites">Généralités — Types de documents</a></li>
+      <li><a href="#exercice1">Exercice 1 — Mutation de M. KOUASSI</a></li>
+      <li><a href="#ex1a">1a — Lettre de demande de mutation</a></li>
+      <li><a href="#ex1b">1b — Lettre d'avis du Préfet de Kouto</a></li>
+      <li><a href="#ex1c">1c — Réponse du Ministre à KOUASSI</a></li>
+      <li><a href="#exercice2">Exercice 2 — Exploitation de carrières</a></li>
+      <li><a href="#ex2a">2.1 — Lettre au Député GOUNOUGO</a></li>
+      <li><a href="#ex2b">2.2 — Compte-rendu au Préfet de Région</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== SECTION GENERALITES ===== -->
+<section class="section" id="generalites">
+  <div class="container">
+    <p class="section-label">Rappel fondamental</p>
+    <h2 class="section-title">Généralités — Les types de documents</h2>
+    <p class="section-intro">Avant d'aborder les exercices, il est indispensable de comprendre quels types de documents existent et dans quel contexte les utiliser. Quel que soit l'exercice, la première question à se poser est toujours : <strong>quel document est adapté à cette situation ?</strong></p>
+
+    <p style="font-size:0.9rem; color:#5A5248; margin-bottom: 1.5rem; max-width:820px;">
+      Le cours distingue deux grandes familles : les <strong>documents de correspondance</strong> (pour communiquer) et les <strong>documents d'information interne</strong> (pour rendre compte, analyser, consigner). Le choix repose sur trois questions : <em>Qui écrit ?</em> — <em>À qui ?</em> — <em>Pour dire/faire quoi ?</em>
+    </p>
+
+    <div class="doc-types-grid">
+      <div class="doc-type-card">
+        <div class="doc-type-title">Lettre entre services (L.A.)</div>
+        <div class="doc-type-quand">Quand l'utiliser ?</div>
+        <div class="doc-type-desc">Entre deux services administratifs d'un même État, pour les besoins du service. Pas de formule d'appel, pas de politesse finale. La formule « J'ai l'honneur » est obligatoire au moins une fois. <em>(Cours p. 37)</em></div>
+      </div>
+      <div class="doc-type-card vert">
+        <div class="doc-type-title">Lettre à forme personnelle (L.F.P.)</div>
+        <div class="doc-type-quand">Quand l'utiliser ?</div>
+        <div class="doc-type-desc">Quand un fonctionnaire écrit à son supérieur pour un motif personnel, ou quand l'administration écrit à un administré / une personne privée / une institution. Comporte une formule d'appel et une formule de politesse. <em>(Cours p. 54–55)</em></div>
+      </div>
+      <div class="doc-type-card or">
+        <div class="doc-type-title">Bordereau d'envoi / Soit-transmis</div>
+        <div class="doc-type-quand">Quand l'utiliser ?</div>
+        <div class="doc-type-desc">Pour transmettre un ou plusieurs documents. Le bordereau classique va de service en service ; le soit-transmis va uniquement du supérieur au subordonné, dans un même ensemble administratif. <em>(Cours p. 57–58)</em></div>
+      </div>
+      <div class="doc-type-card rouge">
+        <div class="doc-type-title">Compte-rendu hiérarchique</div>
+        <div class="doc-type-quand">Quand l'utiliser ?</div>
+        <div class="doc-type-desc">Pour relater fidèlement des faits, une mission ou une activité à un supérieur hiérarchique. Description objective, sans analyse ni proposition. Le rédacteur rapporte ; il ne juge pas. <em>(Cours p. 66–67)</em></div>
+      </div>
+      <div class="doc-type-card">
+        <div class="doc-type-title">Rapport</div>
+        <div class="doc-type-quand">Quand l'utiliser ?</div>
+        <div class="doc-type-desc">Pour rendre compte ET analyser ET proposer des solutions. Contrairement au compte-rendu, le rédacteur prend position et formule des recommandations au conditionnel. <em>(Cours p. 75–78)</em></div>
+      </div>
+      <div class="doc-type-card vert">
+        <div class="doc-type-title">Note ordinaire</div>
+        <div class="doc-type-quand">Quand l'utiliser ?</div>
+        <div class="doc-type-desc">Communication interne au sein d'un même ensemble administratif, dans tous les sens hiérarchiques. Pas de formule d'appel ni de politesse. Plus souple qu'une lettre. <em>(Cours p. 59–62)</em></div>
+      </div>
+    </div>
+
+    <div style="background:#F0F7F0; border:1px solid #A8C8A8; border-left:4px solid var(--vert-reponse); border-radius:0 6px 6px 0; padding:1rem 1.25rem; font-size:0.88rem; max-width:820px;">
+      <strong style="color:var(--vert-reponse);">Règle d'or à retenir :</strong> Dans tout document administratif, les mentions obligatoires (timbre, appellation de l'État et devise, lieu et date, numéro d'enregistrement, suscription, objet, signature) doivent toujours être présentes. Le corps suit toujours le schéma <strong>Introduction → Développement → Conclusion</strong>. <em>(Cours p. 37–47)</em>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXERCICE 1 ===== -->
+<section class="section" id="exercice1">
+  <div class="container">
+    <p class="section-label">Exercice 1</p>
+    <h2 class="section-title">Demande de mutation de M. KOUASSI Yao</h2>
+    <p class="section-intro">Cet exercice met en scène une procédure administrative complète de demande de mutation. Trois correspondances successives doivent être rédigées, chacune avec un auteur, un destinataire et un objet différents. Analysez soigneusement les liens hiérarchiques et le sens du courrier à chaque étape.</p>
+
+    <div class="exercice-bloc">
+      <div class="exercice-header">
+        <div class="exercice-num">1</div>
+        <div class="exercice-title-wrap">
+          <h3>Contexte général de l'exercice</h3>
+          <div class="exercice-context">Préfecture de Kouto → Ministère de l'Intérieur → Préfecture d'Adzopé · Janvier–Février 2021</div>
+        </div>
+      </div>
+      <div class="exercice-description">
+        Monsieur KOUASSI Yao, Attaché administratif et Chef du service Domaine à la préfecture de Kouto, souhaite être muté à Agboville pour raisons de santé et de durée dans le même poste (15 ans). Sa demande remonte au Ministre de l'Intérieur, est transmise pour avis au Préfet de Kouto, et le Ministre répond finalement à KOUASSI avec une suite favorable mais vers Adzopé (et non Agboville comme demandé). Trois documents sont à rédiger : la demande initiale (a), la lettre d'avis du Préfet (b), la réponse du Ministre (c).
+      </div>
+
+      <!-- DOC 1A -->
+      <div class="doc-a-rediger" id="ex1a">
+        <div class="doc-header-bar">
+          <div class="doc-header-left">
+            <span class="doc-lettre-badge">Doc. a</span>
+            <span class="doc-nom">Demande de mutation de M. KOUASSI</span>
+          </div>
+          <span class="doc-type-tag">Lettre à forme personnelle (fonctionnaire → supérieur)</span>
+        </div>
+        <div class="doc-body">
+
+          <p style="font-size:0.85rem;color:#6A5F55;margin-bottom:1.25rem;">
+            <strong>Ce que vous devez comprendre :</strong> Un fonctionnaire (KOUASSI Yao) écrit à son supérieur hiérarchique (le Ministre) pour un motif personnel. Il doit donc utiliser une <strong>lettre à forme personnelle</strong> avec formule d'appel et formule de politesse. Comme il doit passer par la voie hiérarchique, la mention <strong>sous couvert de</strong> est obligatoire.
+          </p>
+
+          <!-- PARTIE 1 -->
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">1</div>
+              <span class="partie-nom">Identification du rédacteur (en lieu et place du timbre)</span>
+              <span class="partie-ref">Cours p. 55</span>
+            </div>
+            <div class="partie-detail">
+              Un fonctionnaire n'utilise pas le timbre de son service lorsqu'il écrit pour un motif personnel. En haut à gauche, il indique son identité complète : nom et prénoms, matricule, grade, emploi/fonction, lieu d'affectation.
+              <div class="hint">Posez-vous la question : qui est M. KOUASSI ? Son matricule, grade et fonction sont donnés dans l'énoncé. Son lieu d'affectation aussi.</div>
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <!-- PARTIE 2 -->
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">2</div>
+              <span class="partie-nom">Appellation officielle de l'État et devise</span>
+              <span class="partie-ref">Cours p. 38</span>
+            </div>
+            <div class="partie-detail">
+              En haut à droite : RÉPUBLIQUE DE CÔTE D'IVOIRE / Union – Discipline – Travail.
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <!-- PARTIE 3 -->
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">3</div>
+              <span class="partie-nom">Lieu et date</span>
+              <span class="partie-ref">Cours p. 39</span>
+            </div>
+            <div class="partie-detail">
+              En haut à droite, sous l'appellation. La date est donnée dans l'énoncé : 17 janvier 2021. Elle doit être écrite en toutes lettres. Le lieu est la ville où se situe le service émetteur.
+              <div class="hint">Attention : « Kouto, le 17/01/2021 » est une faute. La date doit toujours être rédigée en toutes lettres.</div>
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <!-- PARTIE 4 -->
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">4</div>
+              <span class="partie-nom">Suscription avec mention « Sous le couvert de »</span>
+              <span class="partie-ref">Cours p. 40, 45 et 55</span>
+            </div>
+            <div class="partie-detail">
+              La suscription indique le destinataire. Ici KOUASSI écrit au Ministre de l'Intérieur, mais il doit passer par la voie hiérarchique ascendante. Il faut donc mentionner <strong>sous le couvert de</strong> la ou les autorités intermédiaires (Préfet de Kouto, puis Directeur de l'Administration du Territoire, etc.).
+              <div class="callout-cours">
+                <strong>Cours p. 44–45 :</strong> La mention « Sous le couvert de » (sens ascendant : « Sous <em>le</em> couvert de ») indique que le document doit suivre la voie hiérarchique. Chaque autorité intermédiaire peut formuler un avis avant transmission.
+              </div>
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <!-- PARTIE 5 -->
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">5</div>
+              <span class="partie-nom">Objet</span>
+              <span class="partie-ref">Cours p. 41</span>
+            </div>
+            <div class="partie-detail">
+              L'objet doit résumer en quelques mots l'idée principale. Pas de verbe conjugué. Identifiez l'action demandée : une mutation. Rédigez un objet précis et concis.
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <!-- PARTIE 6 -->
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">6</div>
+              <span class="partie-nom">Formule d'appel</span>
+              <span class="partie-ref">Cours p. 31–32 et 54</span>
+            </div>
+            <div class="partie-detail">
+              La lettre à forme personnelle commence obligatoirement par une formule d'appel. Consultez le tableau des formules d'appel pour identifier celle qui convient au Ministre de l'Intérieur et de la Sécurité.
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <!-- PARTIE 7 -->
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">7</div>
+              <span class="partie-nom">Corps de la lettre : Introduction</span>
+              <span class="partie-ref">Cours p. 28–29 et 47</span>
+            </div>
+            <div class="partie-detail">
+              Brève (1–2 phrases). Elle présente le rédacteur et annonce l'objet de la lettre. Quelle formule d'introduction est adaptée quand on ouvre une correspondance sans référence antérieure, d'un subordonné à un supérieur ?
+              <div class="callout-cours">
+                <strong>Cours p. 29 (CAS 2) :</strong> Quand il n'y a pas de référence antérieure et que l'on s'adresse à un supérieur, la formule d'ouverture est : <em>« J'ai l'honneur de vous [solliciter / exposer / porter à votre connaissance...] »</em>
+              </div>
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <!-- PARTIE 8 -->
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">8</div>
+              <span class="partie-nom">Corps : Développement — Exposé des motifs</span>
+              <span class="partie-ref">Cours p. 47</span>
+            </div>
+            <div class="partie-detail">
+              KOUASSI doit expliquer clairement ses raisons de demander une mutation. L'énoncé en donne deux : raisons de santé et durée dans le même poste (15 ans). Exposez ces faits avec précision, sans exagération ni sentimentalisme.
+              <div class="hint">Rappelez-vous : le style administratif est objectif (p. 20). Évitez les formules trop émotionnelles. Préférez : « Je me permets de porter à votre haute attention que... » plutôt que « Je souffre terriblement... »</div>
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <!-- PARTIE 9 -->
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">9</div>
+              <span class="partie-nom">Corps : Conclusion — Demande formelle</span>
+              <span class="partie-ref">Cours p. 30–31</span>
+            </div>
+            <div class="partie-detail">
+              La conclusion exprime la demande proprement dite. Comme KOUASSI est subordonné, il <em>sollicite</em> et non il <em>demande</em>. Quelle formule de conclusion convient pour une sollicitation d'un subordonné à un supérieur ?
+              <div class="callout-cours">
+                <strong>Cours p. 30 (Sollicitation) :</strong> <em>« Je vous saurais gré de bien vouloir... »</em> ou <em>« Je sollicite de votre haute bienveillance... »</em>
+              </div>
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <!-- PARTIE 10 -->
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">10</div>
+              <span class="partie-nom">Formule de politesse</span>
+              <span class="partie-ref">Cours p. 33 et 54</span>
+            </div>
+            <div class="partie-detail">
+              La formule de politesse doit être en corrélation avec la formule d'appel utilisée. Consultez le tableau de correspondance (p. 33). La formule correcte pour s'adresser à un Ministre utilise <em>« l'expression »</em> (et non <em>« l'assurance »</em>) car KOUASSI est subordonné.
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <!-- PARTIE 11 -->
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">11</div>
+              <span class="partie-nom">Signature</span>
+              <span class="partie-ref">Cours p. 41–42</span>
+            </div>
+            <div class="partie-detail">
+              Signature manuscrite en bas à droite, précédée de la qualité du signataire, suivie des prénoms et nom dactylographiés. Ici, KOUASSI signe en son nom propre.
+            </div>
+          </div>
+
+          <div class="exemple-lien-wrap">
+            <span class="exemple-lien-label">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              Voir un exemple de ce type de document (Cours p. 56)
+            </span>
+            <!-- <a class="exemple-lien" href="https://www.fonction-publique.gouv.ci/redaction" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              Exemple lettre à forme personnelle (fonctionnaire → supérieur)
+            </a> -->
+          </div>
+
+        </div>
+      </div>
+
+      <!-- DOC 1B -->
+      <div class="doc-a-rediger" id="ex1b">
+        <div class="doc-header-bar vert-bg">
+          <div class="doc-header-left">
+            <span class="doc-lettre-badge">Doc. b</span>
+            <span class="doc-nom">Lettre d'avis du Préfet de Kouto au Ministre</span>
+          </div>
+          <span class="doc-type-tag">Lettre entre services (lettre de transmission avec avis)</span>
+        </div>
+        <div class="doc-body">
+
+          <p style="font-size:0.85rem;color:#6A5F55;margin-bottom:1.25rem;">
+            <strong>Ce que vous devez comprendre :</strong> Le Ministre a transmis la demande au Préfet de Kouto par bordereau pour <em>suite et avis</em>. Le Préfet doit maintenant répondre au Ministre en transmettant son avis sur la demande de KOUASSI. C'est une correspondance entre deux autorités administratives (service → service), donc une <strong>lettre entre services</strong>. Le Préfet est subordonné au Ministre : il doit adopter le vocabulaire et les formules correspondants.
+          </p>
+
+          <div class="alerte">
+            <strong>Point clé de cet exercice :</strong> L'énoncé vous donne le numéro d'enregistrement (<span style="font-family:monospace">N°99/R-BAG/D-KTO/P-KTO</span>), la date (mercredi 11 février 2021), le rédacteur (ZIAO Omar) et la saisie (mademoiselle SANOGO Sandrine). Toutes ces informations doivent apparaître dans la lettre.
+          </div>
+
+          <br>
+
+          <!-- PARTIE 1 -->
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">1</div>
+              <span class="partie-nom">Initiales du rédacteur et de l'opérateur de saisie</span>
+              <span class="partie-ref">Cours p. 37</span>
+            </div>
+            <div class="partie-detail">
+              En haut à gauche, au-dessus du timbre. Le rédacteur est ZIAO Omar, la saisie est faite par SANOGO Sandrine. Rappel : initiales du prénom + NOM séparées par une barre oblique.
+              <div class="hint">Identifiez les initiales des deux personnes mentionnées dans l'énoncé et inscrivez-les selon la règle.</div>
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <!-- PARTIE 2 -->
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">2</div>
+              <span class="partie-nom">Timbre du service</span>
+              <span class="partie-ref">Cours p. 38</span>
+            </div>
+            <div class="partie-detail">
+              Le timbre reflète la hiérarchie du service émetteur en majuscules, de haut en bas. Ici, le document émane de la Préfecture de Kouto. Réfléchissez à l'arborescence : Région de la Bagoué → Département de Kouto → Préfecture de Kouto. Le numéro d'enregistrement contient des indices.
+              <div class="callout-cours"><strong>Cours p. 38 :</strong> Pour les services à découpage territorial (Préfectures), le timbre se réfère à ces subdivisions.</div>
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <!-- PARTIE 3 -->
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">3</div>
+              <span class="partie-nom">Appellation officielle de l'État et devise</span>
+              <span class="partie-ref">Cours p. 38</span>
+            </div>
+            <div class="partie-detail">RÉPUBLIQUE DE CÔTE D'IVOIRE / Union – Discipline – Travail. En haut à droite.</div>
+          </div>
+          <div class="separateur"></div>
+
+          <!-- PARTIE 4 -->
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">4</div>
+              <span class="partie-nom">Lieu et date</span>
+              <span class="partie-ref">Cours p. 39</span>
+            </div>
+            <div class="partie-detail">
+              La date est donnée : mercredi 11 février 2021. Rédigez-la en toutes lettres. Le lieu est la ville siège du service émetteur (Kouto).
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <!-- PARTIE 5 -->
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">5</div>
+              <span class="partie-nom">Numéro d'enregistrement</span>
+              <span class="partie-ref">Cours p. 39</span>
+            </div>
+            <div class="partie-detail">
+              Donné dans l'énoncé : <code style="background:#EEF2F8;padding:0.1rem 0.3rem;border-radius:3px;font-family:monospace;font-size:0.82rem;">N°99/R-BAG/D-KTO/P-KTO</code>. À noter : la structure suit la hiérarchie administrative de haut en bas (Région Bagoué → Département Kouto → Préfecture Kouto).
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <!-- PARTIE 6 -->
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">6</div>
+              <span class="partie-nom">Suscription</span>
+              <span class="partie-ref">Cours p. 40</span>
+            </div>
+            <div class="partie-detail">
+              Qui écrit ? Le Préfet de Kouto. À qui ? Au Ministre de l'Intérieur et de la Sécurité. Comme la correspondance est ascendante (subordonné → supérieur), pensez à la formule correcte pour l'expéditeur en haut à gauche ou dans la suscription.
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <!-- PARTIE 7 -->
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">7</div>
+              <span class="partie-nom">Objet</span>
+              <span class="partie-ref">Cours p. 41</span>
+            </div>
+            <div class="partie-detail">
+              L'objet doit rappeler l'affaire en cours : il s'agit d'une réponse sur la demande de mutation de KOUASSI. L'objet doit être court et précis.
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <!-- PARTIE 8 -->
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">8</div>
+              <span class="partie-nom">Référence</span>
+              <span class="partie-ref">Cours p. 43</span>
+            </div>
+            <div class="partie-detail">
+              La lettre répond au bordereau N°132/MIS/DGAT/DRH du 03 février 2021. Cette information doit figurer en référence, car il y a eu un échange antérieur.
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <!-- PARTIE 9 -->
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">9</div>
+              <span class="partie-nom">Corps : Introduction</span>
+              <span class="partie-ref">Cours p. 28 et 47</span>
+            </div>
+            <div class="partie-detail">
+              Puisqu'il y a un document antérieur, l'introduction se réfère à ce bordereau. Quelle formule utilise-t-on pour répondre à une correspondance précédente ?
+              <div class="callout-cours"><strong>Cours p. 28 (CAS 1) :</strong> <em>« En réponse à votre [bordereau] cité en référence, j'ai l'honneur de... »</em> ou <em>« Comme suite à votre [correspondance] du..., j'ai l'honneur de... »</em></div>
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <!-- PARTIE 10 -->
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">10</div>
+              <span class="partie-nom">Corps : Développement — Avis du Préfet</span>
+              <span class="partie-ref">Cours p. 47</span>
+            </div>
+            <div class="partie-detail">
+              C'est la partie centrale. Le Préfet doit donner son avis sur la demande de KOUASSI. L'énoncé ne précise pas quel est cet avis : vous devez l'imaginer de façon cohérente et réaliste (favorable ou défavorable, avec justification). Le Préfet confirme ou infirme les motifs invoqués.
+              <div class="hint">Pensez à la réalité administrative : le Préfet connaît son agent depuis 15 ans dans le même service. Il peut confirmer les motifs de santé et la durée d'affectation. Son avis sera donc vraisemblablement favorable, mais formulé avec prudence et objectivité.</div>
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <!-- PARTIE 11 -->
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">11</div>
+              <span class="partie-nom">Corps : Conclusion — Transmission au Ministre</span>
+              <span class="partie-ref">Cours p. 30</span>
+            </div>
+            <div class="partie-detail">
+              Comme subordonné, le Préfet ne décide pas : il soumet. La conclusion doit transmettre le dossier à la haute appréciation du Ministre. Quelle formule de transmission convient ici ?
+              <div class="callout-cours"><strong>Cours p. 30 :</strong> <em>« Je vous saurais gré de bien vouloir présenter ce dossier à votre appréciation... »</em> ou <em>« J'ai l'honneur de vous soumettre le présent avis à votre haute décision... »</em></div>
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <!-- PARTIE 12 -->
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">12</div>
+              <span class="partie-nom">Signature</span>
+              <span class="partie-ref">Cours p. 41–42</span>
+            </div>
+            <div class="partie-detail">
+              Le Préfet signe ce courrier. Il n'y a pas de délégation mentionnée dans cet énoncé. Signature manuscrite + attache (Le Préfet du Département de Kouto) + prénom et NOM dactylographiés.
+            </div>
+          </div>
+
+          <div class="exemple-lien-wrap">
+            <span class="exemple-lien-label">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              Voir un exemple de lettre entre services dans le cours p. 47–50 (lettre entre services)
+            </span>
+            <!-- <a class="exemple-lien vert-bg" style="background:var(--vert-reponse);" href="#" onclick="alert('Référez-vous au modèle complet de lettre entre services, Cours pages 47–48 et 53 (lettre de présentation → subordonné vers supérieur). Consultez également les étapes 1 à 12 des pages 37 à 47.');return false;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              Modèle : Cours p. 47–50 (lettre entre services)
+            </a> -->
+          </div>
+
+        </div>
+      </div>
+
+      <!-- DOC 1C -->
+      <div class="doc-a-rediger" id="ex1c">
+        <div class="doc-header-bar or-bg">
+          <div class="doc-header-left">
+            <span class="doc-lettre-badge">Doc. c</span>
+            <span class="doc-nom">Réponse du Ministre à M. KOUASSI Yao</span>
+          </div>
+          <span class="doc-type-tag">Lettre à forme personnelle (autorité → fonctionnaire subordonné)</span>
+        </div>
+        <div class="doc-body">
+
+          <p style="font-size:0.85rem;color:#6A5F55;margin-bottom:1.25rem;">
+            <strong>Ce que vous devez comprendre :</strong> Le Ministre répond directement à KOUASSI (un agent subordonné) pour lui notifier une décision personnelle. C'est donc une <strong>lettre à forme personnelle d'une autorité à un fonctionnaire subordonné</strong>. Points particuliers : le document est signé non pas par le Ministre lui-même, mais <em>pour le Ministre</em> par Madame KONE Mariam, Préfet Hors Grade et Directeur de Cabinet, <strong>en vertu d'un arrêté</strong> (= par délégation).
+          </p>
+
+          <div class="alerte">
+            <strong>Points clés :</strong> Le numéro d'enregistrement est <code style="font-family:monospace">N°39/MIS/CAB</code>. Le rédacteur est KOFFI Yvan, la saisie par KONATE Issa. La signataire est Mme KONE Mariam, qui signe <em>par délégation</em> (en vertu d'un arrêté). La réponse est <strong>favorable</strong> mais pour Adzopé (pas Agboville). KOUASSI doit prendre service dans un délai maximum de deux semaines.
+          </div>
+
+          <br>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">1</div>
+              <span class="partie-nom">Initiales rédacteur / opérateur de saisie</span>
+              <span class="partie-ref">Cours p. 37</span>
+            </div>
+            <div class="partie-detail">
+              Rédacteur : KOFFI Yvan. Opérateur de saisie : KONATE Issa. Inscrivez les initiales selon la règle.
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">2</div>
+              <span class="partie-nom">Timbre du service émetteur</span>
+              <span class="partie-ref">Cours p. 38</span>
+            </div>
+            <div class="partie-detail">
+              Le document émane du Ministère de l'Intérieur et de la Sécurité, plus précisément du Cabinet. Le numéro d'enregistrement contient des indices (MIS/CAB).
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">3</div>
+              <span class="partie-nom">Appellation officielle de l'État et devise</span>
+              <span class="partie-ref">Cours p. 38</span>
+            </div>
+            <div class="partie-detail">RÉPUBLIQUE DE CÔTE D'IVOIRE / Union – Discipline – Travail. En haut à droite.</div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">4</div>
+              <span class="partie-nom">Lieu et date</span>
+              <span class="partie-ref">Cours p. 39</span>
+            </div>
+            <div class="partie-detail">
+              Date donnée : vendredi 20 février 2021. En toutes lettres obligatoirement. Le lieu est Abidjan (siège du Ministère).
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">5</div>
+              <span class="partie-nom">Numéro d'enregistrement</span>
+              <span class="partie-ref">Cours p. 39</span>
+            </div>
+            <div class="partie-detail">Donné : <code style="font-family:monospace;background:#EEF2F8;padding:0.1rem 0.3rem;border-radius:3px;">N°39/MIS/CAB</code>.</div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">6</div>
+              <span class="partie-nom">Suscription — Destinataire</span>
+              <span class="partie-ref">Cours p. 40</span>
+            </div>
+            <div class="partie-detail">
+              Le Ministre écrit à KOUASSI Yao directement. La suscription doit mentionner KOUASSI avec ses informations personnelles (matricule, grade, fonction, lieu d'affectation actuel). La mention sous couvert est-elle nécessaire ici ? Réfléchissez à la direction de la correspondance (descendante, du supérieur au subordonné).
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">7</div>
+              <span class="partie-nom">Objet</span>
+              <span class="partie-ref">Cours p. 41</span>
+            </div>
+            <div class="partie-detail">
+              La lettre répond à une demande de mutation. L'objet doit rappeler cette affaire de façon concise.
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">8</div>
+              <span class="partie-nom">Référence</span>
+              <span class="partie-ref">Cours p. 43</span>
+            </div>
+            <div class="partie-detail">
+              Cette lettre répond à la correspondance initiale de KOUASSI du 17 janvier 2021. Mais quel est le numéro de cette lettre ? L'énoncé dit qu'elle n'en avait pas (ou ne le précise pas). Que fait-on dans ce cas ? On se réfère à sa date.
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">9</div>
+              <span class="partie-nom">Formule d'appel</span>
+              <span class="partie-ref">Cours p. 31–32 et 55</span>
+            </div>
+            <div class="partie-detail">
+              La lettre à forme personnelle d'une autorité à un subordonné comporte une formule d'appel. Quelle formule utilise-t-on pour s'adresser à un Attaché administratif (un agent de catégorie A) ?
+              <div class="callout-cours"><strong>Cours p. 32 :</strong> Pour les officiers subalternes et les agents qui ne sont pas désignés par leur titre, la formule d'appel est simplement <em>« Monsieur »</em>.</div>
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">10</div>
+              <span class="partie-nom">Corps : Introduction — référence à la demande</span>
+              <span class="partie-ref">Cours p. 28 et 47</span>
+            </div>
+            <div class="partie-detail">
+              L'introduction fait référence à la demande de KOUASSI. Quelle formule utilise-t-on pour répondre à une correspondance antérieure ? Notez que c'est un supérieur qui répond : le vocabulaire change.
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">11</div>
+              <span class="partie-nom">Corps : Développement — Annonce de la décision</span>
+              <span class="partie-ref">Cours p. 18–19, 29–30</span>
+            </div>
+            <div class="partie-detail">
+              Le Ministre accorde une suite favorable, mais pour Adzopé et non Agboville. Il faut l'annoncer avec courtoisie et précision. Le Ministre <em>informe</em>, il ne sollicite pas.
+              <div class="hint">Quelle formule utilise un supérieur pour informer un subordonné d'une bonne nouvelle ? Consultez les expressions du supérieur au subordonné (p. 18–19) : « informer », « faire connaître », « porter à la connaissance de ».</div>
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">12</div>
+              <span class="partie-nom">Corps : Conclusion — Directive de prise de service</span>
+              <span class="partie-ref">Cours p. 30</span>
+            </div>
+            <div class="partie-detail">
+              KOUASSI doit prendre service dans un délai maximum de deux semaines. C'est une instruction du supérieur au subordonné. Quelle formule directive convient ici ?
+              <div class="callout-cours"><strong>Cours p. 30 (Directive) :</strong> <em>« Vous voudrez bien prendre toutes dispositions pour... »</em> ou <em>« Je vous invite à prendre toutes les dispositions pour... »</em></div>
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">13</div>
+              <span class="partie-nom">Formule de politesse</span>
+              <span class="partie-ref">Cours p. 33</span>
+            </div>
+            <div class="partie-detail">
+              Formule finale corrélée à la formule d'appel. Un supérieur qui s'adresse à un subordonné utilise <em>« l'assurance »</em> (et non <em>« l'expression »</em>). Vérifiez le tableau p. 33.
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">14</div>
+              <span class="partie-nom">Signature — Par délégation</span>
+              <span class="partie-ref">Cours p. 41–42</span>
+            </div>
+            <div class="partie-detail">
+              La signataire est Madame KONE Mariam, Préfet Hors Grade et Directeur de Cabinet, qui signe <strong>pour le Ministre</strong> en vertu d'un arrêté. C'est donc une signature <em>par délégation</em>.
+              <div class="callout-cours"><strong>Cours p. 42 (tableau) :</strong> La signature par délégation est accordée à un collaborateur nommément désigné par acte officiel. La formule est : <em>« Pour le Ministre et par Délégation, le Directeur de Cabinet »</em> suivi de la signature et du nom de la délégataire.</div>
+            </div>
+          </div>
+
+          <div class="exemple-lien-wrap">
+            <span class="exemple-lien-label">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              Exemple de ce type de correspondance (autorité → subordonné) dans le cours p. 56–57 (autorité → fonctionnaire / usager)
+            </span>
+            <!-- <a class="exemple-lien" style="background:#8B6820;" href="#" onclick="alert('Référez-vous au modèle de la lettre d\'un service administratif adressée à un usager, Cours pages 56–57. Pour la signature par délégation, consultez le tableau page 42.');return false;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              Modèle : Cours p. 56–57 (autorité → fonctionnaire / usager)
+            </a> -->
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXERCICE 2 ===== -->
+<section class="section" id="exercice2">
+  <div class="container">
+    <p class="section-label">Exercice 2</p>
+    <h2 class="section-title">Exploitation de carrières par la société 2SCI</h2>
+    <p class="section-intro">Cet exercice met en scène une situation complexe : un député signale une exploitation frauduleuse présumée de carrières. Après enquête, le Sous-préfet constate que l'exploitation est légale. Deux documents distincts doivent être rédigés : une réponse au Député et un compte-rendu au Préfet de Région.</p>
+
+    <div class="exercice-bloc">
+      <div class="exercice-header">
+        <div class="exercice-num">2</div>
+        <div class="exercice-title-wrap">
+          <h3>Contexte général de l'exercice</h3>
+          <div class="exercice-context">Sous-préfecture de Ganaoni · Juin–Juillet 2021 · Société 2SCI et carrières de sable</div>
+        </div>
+      </div>
+      <div class="exercice-description">
+        Le Député GOUNOUGO Mamadou a signalé une exploitation frauduleuse de carrières par la société Sable et Carrière International (2SCI). Instruit par le Préfet de Région, le Sous-préfet de Ganaoni, M. ZIAO Songuifolo, a diligenté une enquête et découvert que l'exploitation est légale (licence n°264/MMEP/DGM du 5 mars 2017). En outre, la 2SCI a financé 6 classes et un dispensaire, et s'est engagée à profiler 30 km de piste. Deux documents doivent être produits : le n°127 au Député (avec remerciements et informations) et le n°128 au Préfet de Région (compte-rendu).
+      </div>
+
+      <!-- DOC 2.1 -->
+      <div class="doc-a-rediger" id="ex2a">
+        <div class="doc-header-bar">
+          <div class="doc-header-left">
+            <span class="doc-lettre-badge">Doc. 1</span>
+            <span class="doc-nom">Lettre au Député GOUNOUGO Mamadou</span>
+          </div>
+          <span class="doc-type-tag">Lettre à forme personnelle (autorité administrative → personnalité élue)</span>
+        </div>
+        <div class="doc-body">
+
+          <p style="font-size:0.85rem;color:#6A5F55;margin-bottom:1.25rem;">
+            <strong>Ce que vous devez comprendre :</strong> Le Sous-préfet répond à un Député. Un Député est une personnalité élue, non un agent de l'administration. On lui adresse donc une <strong>lettre à forme personnelle</strong>, avec formule d'appel et formule de politesse. Le contenu : remercier le Député pour sa collaboration et l'informer des résultats de l'enquête.
+          </p>
+
+          <div class="alerte">
+            <strong>Points clés :</strong> Numéro d'enregistrement n°127. Dactylograpié par mademoiselle BAMBA Minata. Signataire : le Sous-préfet ZIAO Songuifolo (ou « à la signature de l'autorité », selon l'énoncé). La dactylographe laisse des initiales.
+          </div>
+          <br>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">1</div>
+              <span class="partie-nom">Initiales du rédacteur / opérateur de saisie</span>
+              <span class="partie-ref">Cours p. 37</span>
+            </div>
+            <div class="partie-detail">
+              Le Sous-préfet est le signataire (il rédige ou fait rédiger). La dactylographe est BAMBA Minata. Identifiez les initiales selon la règle.
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">2</div>
+              <span class="partie-nom">Timbre du service</span>
+              <span class="partie-ref">Cours p. 38</span>
+            </div>
+            <div class="partie-detail">
+              Le document émane de la Sous-préfecture de Ganaoni, dans le département de Boundiali, région de la Bagoué. Construisez le timbre en respectant la hiérarchie territoriale de haut en bas.
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">3</div>
+              <span class="partie-nom">Appellation officielle de l'État et devise + Lieu et date</span>
+              <span class="partie-ref">Cours p. 38–39</span>
+            </div>
+            <div class="partie-detail">
+              RÉPUBLIQUE DE CÔTE D'IVOIRE / Union – Discipline – Travail, en haut à droite. La date doit être déterminée de façon logique : l'enquête a été diligentée après la lettre du 25 juin 2021, donc la réponse est postérieure. Choisissez une date vraisemblable en juillet 2021, en toutes lettres.
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">4</div>
+              <span class="partie-nom">Numéro d'enregistrement</span>
+              <span class="partie-ref">Cours p. 39</span>
+            </div>
+            <div class="partie-detail">Donné : n°127 (à construire selon la hiérarchie du timbre).</div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">5</div>
+              <span class="partie-nom">Suscription — Destinataire</span>
+              <span class="partie-ref">Cours p. 40 et 31</span>
+            </div>
+            <div class="partie-detail">
+              Le destinataire est Monsieur GOUNOUGO Mamadou, Député. La suscription mentionne sa qualité. Consultez les formules d'appel pour un Député.
+              <div class="callout-cours"><strong>Cours p. 32 :</strong> La formule d'appel pour un Député est <em>« Monsieur le Député »</em>.</div>
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">6</div>
+              <span class="partie-nom">Objet et Référence</span>
+              <span class="partie-ref">Cours p. 41, 43</span>
+            </div>
+            <div class="partie-detail">
+              L'objet doit évoquer l'affaire : exploitation des carrières par la 2SCI. La référence renvoie à la correspondance initiale du Député du 25 juin 2021 (sans numéro d'enregistrement mentionné dans l'énoncé).
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">7</div>
+              <span class="partie-nom">Formule d'appel</span>
+              <span class="partie-ref">Cours p. 32, 54</span>
+            </div>
+            <div class="partie-detail">
+              Lettre à forme personnelle → formule d'appel obligatoire. Le destinataire est un Député. La formule est donc <em>« Monsieur le Député, »</em>
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">8</div>
+              <span class="partie-nom">Corps : Introduction — Remerciements et référence à la lettre</span>
+              <span class="partie-ref">Cours p. 28 et 47</span>
+            </div>
+            <div class="partie-detail">
+              L'introduction fait référence à la lettre du Député. Elle doit aussi exprimer des remerciements pour sa collaboration (l'énoncé le précise explicitement). Quel type de formule utilise-t-on pour ouvrir en se référant à un document antérieur ?
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">9</div>
+              <span class="partie-nom">Corps : Développement — Résultats de l'enquête</span>
+              <span class="partie-ref">Cours p. 29, 47</span>
+            </div>
+            <div class="partie-detail">
+              C'est la partie principale. Trois informations doivent être communiquées : (1) la légalité de l'exploitation (licence n°264/MMEP/DGM du 5 mars 2017), (2) le financement de 6 classes à Niempurgué et d'un dispensaire à Katiali, (3) l'engagement de profiler 30 km de piste. Présentez ces faits clairement et objectivement.
+              <div class="hint">Adoptez un ton informatif et courtois. Le Député a voulu bien faire en signalant ce qui lui semblait frauduleux : valorisez sa démarche tout en apportant les éclaircissements nécessaires. Le style administratif est objectif : ne dites pas que le Député avait tort, mais exposez les faits qui établissent la légalité.</div>
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">10</div>
+              <span class="partie-nom">Corps : Conclusion</span>
+              <span class="partie-ref">Cours p. 30</span>
+            </div>
+            <div class="partie-detail">
+              Clôture de la lettre. Le Sous-préfet peut réitérer sa disponibilité ou encourager le Député à continuer de signaler toute situation anormale. Formule adaptée à une relation avec une personnalité extérieure à l'administration.
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">11</div>
+              <span class="partie-nom">Formule de politesse</span>
+              <span class="partie-ref">Cours p. 33</span>
+            </div>
+            <div class="partie-detail">
+              Corrélée à la formule d'appel « Monsieur le Député ». Quelle formule de politesse le tableau p. 33 indique-t-il pour cette formule d'appel ?
+              <div class="callout-cours"><strong>Cours p. 33 :</strong> Pour « Monsieur le Président, Monsieur le Député » → <em>Considérations distinguées</em>. La formule complète est donc : <em>« Veuillez agréer, Monsieur le Député, l'expression de mes considérations distinguées. »</em></div>
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">12</div>
+              <span class="partie-nom">Signature</span>
+              <span class="partie-ref">Cours p. 41–42</span>
+            </div>
+            <div class="partie-detail">
+              Le Sous-préfet ZIAO Songuifolo signe ce courrier. Signature manuscrite + attache (Le Sous-préfet de Ganaoni) + prénom et NOM dactylographiés.
+            </div>
+          </div>
+
+          <div class="exemple-lien-wrap">
+            <span class="exemple-lien-label">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              Modèle de lettre à forme personnelle (service → personnalité extérieure) p. 56–57 + formules p. 31–33
+            </span>
+            <!-- <a class="exemple-lien" href="#" onclick="alert('Référez-vous au modèle de lettre d\'un service administratif adressée à un usager, Cours pages 56–57. Pour les formules d\'appel et de politesse, consultez les pages 31–33.');return false;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              Modèle : Cours p. 56–57 + formules p. 31–33
+            </a> -->
+          </div>
+
+        </div>
+      </div>
+
+      <!-- DOC 2.2 -->
+      <div class="doc-a-rediger" id="ex2b">
+        <div class="doc-header-bar vert-bg">
+          <div class="doc-header-left">
+            <span class="doc-lettre-badge">Doc. 2</span>
+            <span class="doc-nom">Compte-rendu au Préfet de Région</span>
+          </div>
+          <span class="doc-type-tag">Compte-rendu hiérarchique (subordonné → supérieur)</span>
+        </div>
+        <div class="doc-body">
+
+          <p style="font-size:0.85rem;color:#6A5F55;margin-bottom:1.25rem;">
+            <strong>Ce que vous devez comprendre :</strong> L'énoncé précise que ce document est adressé au Préfet de Région <em>à titre de compte-rendu</em>. Ce n'est pas un rapport (qui contient une analyse et des propositions) mais bien un <strong>compte-rendu hiérarchique de mission</strong> : le Sous-préfet rapporte fidèlement les faits constatés lors de son enquête, sans commenter ni proposer. L'objectivité et la précision sont essentielles.
+          </p>
+
+          <div class="alerte">
+            <strong>Points clés :</strong> Numéro n°128. Dactylographié par COULIBALY Amara. Le Sous-préfet ZIAO Songuifolo rend compte au Préfet de Région du résultat de son enquête. Attention : un compte-rendu <strong>ne contient pas d'opinion ni de recommandation</strong> du rédacteur.
+          </div>
+          <br>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">1</div>
+              <span class="partie-nom">Initiales rédacteur / opérateur de saisie</span>
+              <span class="partie-ref">Cours p. 37</span>
+            </div>
+            <div class="partie-detail">
+              Dactylographié par COULIBALY Amara. Le rédacteur est le Sous-préfet (ou son collaborateur désigné). Inscrivez les initiales.
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">2</div>
+              <span class="partie-nom">Timbre du service</span>
+              <span class="partie-ref">Cours p. 38</span>
+            </div>
+            <div class="partie-detail">
+              Même service émetteur que le document 2.1 : la Sous-préfecture de Ganaoni. Le timbre est identique.
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">3</div>
+              <span class="partie-nom">Appellation officielle de l'État et devise + Lieu et date</span>
+              <span class="partie-ref">Cours p. 38–39</span>
+            </div>
+            <div class="partie-detail">
+              Même date que le document 2.1 (les deux sont produits le même jour, vraisemblablement).
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">4</div>
+              <span class="partie-nom">Numéro d'enregistrement</span>
+              <span class="partie-ref">Cours p. 39</span>
+            </div>
+            <div class="partie-detail">Donné : n°128 (le suivant dans la chronologie du registre).</div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">5</div>
+              <span class="partie-nom">Suscription</span>
+              <span class="partie-ref">Cours p. 40</span>
+            </div>
+            <div class="partie-detail">
+              Le Sous-préfet écrit au Préfet de Région. C'est une correspondance ascendante (subordonné → supérieur). La mention sous couvert est-elle nécessaire ? Réfléchissez à la hiérarchie entre Sous-préfet et Préfet de Région.
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">6</div>
+              <span class="partie-nom">Objet et Référence</span>
+              <span class="partie-ref">Cours p. 41, 43</span>
+            </div>
+            <div class="partie-detail">
+              L'objet précise la nature du document (compte-rendu) et son sujet (l'enquête sur l'exploitation des carrières par la 2SCI). La référence renvoie à l'instruction du Préfet de Région.
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">7</div>
+              <span class="partie-nom">Titre du document : COMPTE-RENDU</span>
+              <span class="partie-ref">Cours p. 66–67</span>
+            </div>
+            <div class="partie-detail">
+              Un compte-rendu hiérarchique n'est pas une lettre ordinaire : il a un titre. Consultez la structure du compte-rendu d'activité ou de mission (p. 66–67) pour voir comment le titre est présenté.
+              <div class="callout-cours"><strong>Cours p. 67 :</strong> Le titre comporte : COMPTE-RENDU + nature de la mission + période. Exemple : <em>COMPTE-RENDU de la mission d'enquête effectuée du... au... dans les villages de Niempurgué et Katiali.</em></div>
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">8</div>
+              <span class="partie-nom">I. Introduction — Cadre et contexte de la mission</span>
+              <span class="partie-ref">Cours p. 67</span>
+            </div>
+            <div class="partie-detail">
+              L'introduction situe le contexte : pourquoi cette enquête a-t-elle été diligentée ? Qui l'a prescrite ? Sur quel objet ? Répondez aux questions : Qui ? Quand ? Quoi ? En vertu de quoi ?
+              <div class="callout-cours"><strong>Cours p. 77 :</strong> <em>« En exécution [de l'instruction du Préfet de Région], [le Sous-préfet] a diligenté une enquête relative à... Le présent compte-rendu vise à en rendre compte. »</em></div>
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">9</div>
+              <span class="partie-nom">II. Développement — Faits constatés (objectivement)</span>
+              <span class="partie-ref">Cours p. 66–67</span>
+            </div>
+            <div class="partie-detail">
+              C'est le cœur du compte-rendu. Trois faits sont à rapporter : (1) légalité de l'exploitation (numéro de licence et autorité délivrant), (2) financement de 6 classes et 1 dispensaire, (3) engagement sur 30 km de piste. Exposez-les objectivement, sans opinion.
+              <div class="hint">Attention : dans un compte-rendu, vous ne commentez pas et ne proposez pas. Vous rapportez seulement ce qui a été constaté. Évitez les formules du type « Il conviendrait de... » ou « J'estime que... » — ce sont des formules de rapport, pas de compte-rendu.</div>
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">10</div>
+              <span class="partie-nom">III. Conclusion — Résumé des faits marquants</span>
+              <span class="partie-ref">Cours p. 67</span>
+            </div>
+            <div class="partie-detail">
+              Brève. Résume les points essentiels constatés. Ne fait pas de recommandation. Peut solliciter les instructions ou la prise de connaissance du supérieur.
+              <div class="callout-cours"><strong>Cours p. 67 :</strong> La conclusion d'un compte-rendu est un résumé des faits marquants — pas de proposition ni d'analyse personnelle.</div>
+            </div>
+          </div>
+          <div class="separateur"></div>
+
+          <div class="partie-doc">
+            <div class="partie-titre">
+              <div class="partie-num">11</div>
+              <span class="partie-nom">Date solennelle et signature</span>
+              <span class="partie-ref">Cours p. 67</span>
+            </div>
+            <div class="partie-detail">
+              Le compte-rendu se termine par : <em>« Fait à [lieu], le [date] »</em> suivi de la qualité et du nom du rédacteur. C'est la formule usuelle pour les comptes-rendus hiérarchiques.
+            </div>
+          </div>
+
+          <div class="exemple-lien-wrap">
+            <span class="exemple-lien-label">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              Modèle complet de compte-rendu hiérarchique dans le cours p. 67 (compte-rendu de mission)
+            </span>
+            <!-- <a class="exemple-lien" style="background:var(--vert-reponse);" href="#" onclick="alert('Référez-vous au modèle de Compte-rendu hiérarchique (Mission d\'inspection), Cours pages 67. Comparez avec la structure générale p. 66–67. Attention : ce document n\'est PAS un rapport — ne confondez pas !');return false;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              Modèle : Cours p. 67 (compte-rendu de mission)
+            </a> -->
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTE FINALE -->
+    <div style="background:linear-gradient(135deg,#1A3A5C,#0D2440);color:white;border-radius:10px;padding:2rem 2rem 1.75rem;margin-top:1rem;">
+      <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:0.75rem;color:#C9973A;">
+        ☑ Différence clé : Compte-rendu vs Rapport
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-size:0.85rem;line-height:1.6;">
+        <div style="background:rgba(255,255,255,0.08);border-radius:6px;padding:1rem;">
+          <div style="font-weight:700;color:#A8D4B8;margin-bottom:0.5rem;">Compte-rendu (Doc. 2.2)</div>
+          <ul style="list-style:none;padding:0;">
+            <li style="padding:0.2rem 0;border-bottom:1px solid rgba(255,255,255,0.08);">✓ Rapporte des faits objectivement</li>
+            <li style="padding:0.2rem 0;border-bottom:1px solid rgba(255,255,255,0.08);">✓ Style descriptif et neutre</li>
+            <li style="padding:0.2rem 0;border-bottom:1px solid rgba(255,255,255,0.08);">✓ Pas d'opinion du rédacteur</li>
+            <li style="padding:0.2rem 0;">✓ Pas de propositions (Cours p. 75)</li>
+          </ul>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);border-radius:6px;padding:1rem;">
+          <div style="font-weight:700;color:#F5C27A;margin-bottom:0.5rem;">Rapport (si demandé)</div>
+          <ul style="list-style:none;padding:0;">
+            <li style="padding:0.2rem 0;border-bottom:1px solid rgba(255,255,255,0.08);">→ Analyse et commente les faits</li>
+            <li style="padding:0.2rem 0;border-bottom:1px solid rgba(255,255,255,0.08);">→ Style analytique et argumentatif</li>
+            <li style="padding:0.2rem 0;border-bottom:1px solid rgba(255,255,255,0.08);">→ Le rédacteur prend position</li>
+            <li style="padding:0.2rem 0;">→ Contient des recommandations (Cours p. 75)</li>
+          </ul>
+        </div>
+      </div>
+      <!-- <p style="font-size:0.78rem;color:rgba(255,255,255,0.5);margin-top:1rem;">Référence : CPFAE-AGC — Rédaction Administrative, Programme FAB, Session 2026</p> -->
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <!-- <p>Guide pédagogique basé sur le cours de Rédaction Administrative — CPFAE-AGC, Session 2026 &nbsp;|&nbsp; Document d'appui, non un corrigé</p> -->
+</footer>
+
+<!-- <button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Revenir en haut">↑</button> -->
+
+</body>
+</html>
